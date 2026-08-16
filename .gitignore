@@ -1,0 +1,12 @@
+.env
+scope.yaml
+*.pyc
+__pycache__/
+.venv/
+venv/
+*.egg-info/
+dist/
+build/
+reports/
+.pytest_cache/
+.ruff_cache/

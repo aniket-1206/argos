@@ -1,0 +1,39 @@
+[project]
+name = "argos-mcp"
+version = "0.1.0"
+description = "MCP security assessment harness for domains you own"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "Apache-2.0" }
+authors = [
+    { name = "Aniket Pandey" }
+]
+dependencies = [
+    "mcp>=1.2.0",
+    "pydantic>=2.7",
+    "pyyaml>=6.0",
+    "httpx>=0.27",
+    "dnspython>=2.6",
+    "python-dotenv>=1.0",
+    "jinja2>=3.1",
+    "rich>=13.7",
+    "playwright>=1.45",
+]
+
+[project.urls]
+Repository = "https://github.com/aniket-1206/argos"
+Issues = "https://github.com/aniket-1206/argos/issues"
+
+[project.scripts]
+argos = "argos.cli:main"
+argos-server = "argos.server:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["argos*"]
+
+[tool.ruff]
+line-length = 90

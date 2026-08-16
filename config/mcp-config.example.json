@@ -1,0 +1,10 @@
+{
+  "_comment": "Add this to your Claude Code / Claude Desktop MCP settings. Adjust the cwd to where you cloned the repo — scope.yaml and .env are read from there.",
+  "mcpServers": {
+    "argos": {
+      "command": "python",
+      "args": ["-m", "argos.server"],
+      "cwd": "/absolute/path/to/argos-mcp"
+    }
+  }
+}

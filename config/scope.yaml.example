@@ -1,0 +1,29 @@
+# scope.yaml — Argos will refuse to run without this file.
+# Copy to ./scope.yaml (gitignored) and fill in for YOUR OWN domain.
+
+target:
+  domain: "example.com"          # the domain you own/control
+  in_scope_subdomains:
+    - "*.example.com"
+  in_scope_ip_ranges: []         # optional, e.g. ["203.0.113.0/24"]
+  excluded:                      # anything explicitly off-limits
+    - "staging-partner.example.com"
+
+authorization:
+  # You must set this to true. This is a legal/ethical attestation, not a
+  # formality — Argos performs active reconnaissance and, with credentials,
+  # authenticated testing.
+  i_own_or_am_authorized_to_test_this_target: false
+  attested_by: ""                 # your name
+  date: ""                        # YYYY-MM-DD
+
+repo:
+  # optional — enables SAST/SCA/secrets-in-code modules
+  url: ""
+  local_path: ""
+
+logging_monitoring:
+  # optional — see PRD.md section 6, step 2.5. Leave blank to skip.
+  tool: ""                        # e.g. "wazuh", "kibana", "datadog", "none"
+  mcp_connector: ""                # if the tool has its own MCP server
+  api_base_url: ""                 # generic REST fallback
